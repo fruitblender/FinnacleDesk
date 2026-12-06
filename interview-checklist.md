@@ -39,7 +39,7 @@ For each question, write two or three sentences in your own words, with one real
 The mcp is a protocol that connects the ai model to different tools used by it. when the handler needs to call a tool, it starts the mcp server, which sends the tool call with id of who's calling the tool and then returns the result.
 guard is added like a firewall which runs before ai interaction to stop malicious prompts. using regex pattern matching to refuse sending malicious prompts saves api calls and tokens.
 
-2.  We know that AI's answer is right because when someone asks any question, the handler first searches the handbook and tells gemini only to answer based on handbook passages provided and cite the rule id.
+2. We know that AI's answer is right because when someone asks any question, the handler first searches the handbook and tells gemini only to answer based on handbook passages provided and cite the rule id.
 
 3. Ai model cannot specifiy which employee's claim to retrieve. when ai model calls the tool, it doesn't pass any employee id. the 
 employee id is set by the system, so even if the model asks for someone else's data the tool cant accept that parameter.
@@ -47,7 +47,7 @@ the gaurd prevents the agent from accessing another employee's claim. THe agent 
 
 4. first the model is called, if the first try fails, it waits for 1 second. if the second try fails, it waits for 2 seconds. if the third try fails, it shows the error.
 
-5.we are using synthetic data here, so only synthetic data goes in the model. all the api keys are stored in .env files, so those keys are never sent to the model. the model never knows who is asking. the model can decide what tools to call, but system decides whose data to return, not the model.
+5. we are using synthetic data here, so only synthetic data goes in the model. all the api keys are stored in .env files, so those keys are never sent to the model. the model never knows who is asking. the model can decide what tools to call, but system decides whose data to return, not the model.
 
 6. we use exponential backoff to handle failures of gemini api. vector search with top k is used to send 5 relevant rules which are similar based on cosine similarity of the questions.
 RegEx is used as a pattern matching algorithm. LangGraph is used for explicit routing and preventing infinite loops.
