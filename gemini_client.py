@@ -51,7 +51,7 @@ def _call_gemini_with_retry(client: genai.Client, model_name: str, message_text:
 @traceable(
     run_type="llm",
     name="gemini_call",
-    metadata={"ls_provider": "google_genai", "ls_model_name": "gemini-3.8-flash"}
+    metadata={"ls_provider": "google_genai", "ls_model_name": "gemini-3.5-flash-lite"}
 )
 def call_gemini(message_text: str, system_instruction: str) -> dict:
     """
@@ -70,39 +70,31 @@ def call_gemini(message_text: str, system_instruction: str) -> dict:
     Raises:
         GeminiAPIError: After 3 failed retry attempts
     """
-    # Get API key from environment
     api_key = os.getenv("GEMINI_API_KEY")
     if not api_key:
         raise ValueError("GEMINI_API_KEY not found in environment")
     
-    # Define model and create client
-    MODEL_NAME = "gemini-3.8-flash"
+    model_name = "gemini-3.5-flash-lite"
     client = genai.Client(api_key=api_key)
     
-    # Start timing for duration measurement
     start_time = time.time()
     
     try:
-        # Call Gemini with retry logic
-        response = _call_gemini_with_retry(client, MODEL_NAME, message_text, system_instruction)
-        
-        # Calculate duration
+        response = _call_gemini_with_retry(client, model_name, message_text, system_instruction)
         duration = time.time() - start_time
         
-        # Extract reply text (empty string if None)
+        # Extract reply text
         reply = response.text if response.text else ""
         
-        # Extract token counts (0 if missing)
+        # Extract token counts from response metadata
         usage_metadata = {
             "input_tokens": getattr(response.usage_metadata, "prompt_token_count", 0),
             "output_tokens": getattr(response.usage_metadata, "candidates_token_count", 0),
             "total_tokens": getattr(response.usage_metadata, "total_token_count", 0),
         }
         
-        # Log success (without API key)
         logger.info(f"Gemini call successful: {usage_metadata['total_tokens']} tokens in {duration:.2f}s")
         
-        # Return structured response
         return {
             "reply": reply,
             "usage_metadata": usage_metadata,
@@ -110,13 +102,10 @@ def call_gemini(message_text: str, system_instruction: str) -> dict:
         }
         
     except RetryError as e:
-        # Handle retry exhaustion
         duration = time.time() - start_time
         logger.error(f"Gemini API call failed after 3 retries: {e}")
         raise GeminiAPIError(f"Failed to get response from Gemini after 3 attempts (took {duration:.1f}s)") from e
-        
     except Exception as e:
-        # Handle unexpected errors
         duration = time.time() - start_time
         logger.error(f"Gemini API call error: {e}")
         raise GeminiAPIError(f"Gemini API error: {str(e)}") from e
