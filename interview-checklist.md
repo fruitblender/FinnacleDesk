@@ -60,6 +60,11 @@ HMAC-SHA256 is used to create signatures for approval links. Regular espressions
 7. total cost of an answer is sum of cost of input tokens and outpput tokesns. 
 in module 4 there are no ai calls so it is not costing anything since no tokens are used.
 
-8. 
+8. We started by integrating the Gemini API, where I implemented API calls, retry mechanisms and token and latency tracking.
+I worked on RAG (Retrieval-Augmented Generation), where I indexed finance handbook PDFs, stored their embeddings in ChromaDB and used semantic search to retrieve relevant policy information before generating answers. 
+In the next modules, I implemented MCP tools to allow the AI to retrieve an employee's expense claims while ensuring that employees could only access their own data. I also developed an agent loop that allows Gemini to decide when a tool needs to be called and use its results to answer questions. 
+For expense processing, I implemented deterministic business logic in Python to check meal limits, submission deadlines and duplicate claims, rather than relying on the AI to make financial decisions. I then worked on the manager approval flow, where I implemented secure, one-time approval and rejection links using HMAC tokens, along with token expiry and duplicate-action handling. 
+I worked on the evaluation module, where I created test scenarios to check answer correctness, citation accuracy, hallucinations, refusal behaviour and handling of malicious inputs. 
+I integrated LangSmith for tracking token usage, cost and latency, and GitHub Actions to automatically run evaluations whenever code is pushed. We followed a structured G.U.I.D.E. development workflow throughout the project, where each module involved understanding requirements, planning, implementation, testing and maintaining an audit trail. We maintained separate Git tags for each completed module to track the development process.
 
 
