@@ -44,7 +44,8 @@ guard is added like a firewall which runs before ai interaction to stop maliciou
 3. Ai model cannot specifiy which employee's claim to retrieve. when ai model calls the tool, it doesn't pass any employee id. the 
 employee id is set by the system, so even if the model asks for someone else's data the tool cant accept that parameter.
 the gaurd prevents the agent from accessing another employee's claim. THe agent cannot call the AI more than 4 times since the routing edge checks ai calls. the agent cannt decide the claim outcome.
-The agent cannot decide if the claim is approved, refused or sent to the manager. AI  only reads the reciepts and extracts vendor, date and category from the image,
+The agent cannot decide if the claim is approved, refused or sent to the manager. AI  only reads the reciepts and extracts vendor, date and category from the image.
+The agent cannot approve or reject claims on its own, it only sets status = manager_review and only manager can reject or approve. AI cannot create approve or reject links or change any links or change any decision after its made
 
 4. first the model is called, if the first try fails, it waits for 1 second. if the second try fails, it waits for 2 seconds. if the third try fails, it shows the error.
 
@@ -53,6 +54,7 @@ The agent cannot decide if the claim is approved, refused or sent to the manager
 6. we use exponential backoff to handle failures of gemini api. vector search with top k is used to send 5 relevant rules which are similar based on cosine similarity of the questions.
 RegEx is used as a pattern matching algorithm. LangGraph is used for explicit routing and preventing infinite loops.
 Set of tuples is used to detect duplicates in module 4.
+HMAC-SHA256 is used to create signatures for approval links. Regular espressions is used to validate each part before checking the signature. Timing safe string comparision is usedinstead of ==
 
 7. total cost of an answer is sum of cost of input tokens and outpput tokesns. 
 in module 4 there are no ai calls so it is not costing anything since no tokens are used.
