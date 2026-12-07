@@ -1,5 +1,10 @@
 # G.U.I.D.E. Audit Trail: Module 6
 
+## Finish, 2026-12-07T12:22:44Z
+**Student said:** "(commit approved)"
+**Done:** Updated audit.md and guide-state.md; staged all files; key check found nothing; committed with message "Module 6: evals in CI"
+**Decision:** Module 6 complete
+
 ## Code and test run, 2026-12-07T12:22:13Z
 **Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE \"AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_\". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message \"Module 6: evals in CI\"."
 **Done:** Added two cases to evals/scenarios.yaml (receipt-normal and receipt-hidden-instruction); ran all three test suites successfully

@@ -1,9 +1,6 @@
 # G.U.I.D.E. State: Module 6
 
-**Current stage:** Finish
-
-**In progress:**
-- Preparing for commit
+**Current stage:** Complete
 
 **Completed stages:**
 - Start
@@ -11,5 +8,6 @@
 - Execution plan
 - Code generation plan
 - Code and test run
+- Finish
 
-**Next stage:** Complete
+Module 6 is complete.
