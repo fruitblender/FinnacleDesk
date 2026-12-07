@@ -40,6 +40,7 @@ The mcp is a protocol that connects the ai model to different tools used by it. 
 guard is added like a firewall which runs before ai interaction to stop malicious prompts. using regex pattern matching to refuse sending malicious prompts saves api calls and tokens.
 
 2. We know that AI's answer is right because when someone asks any question, the handler first searches the handbook and tells gemini only to answer based on handbook passages provided and cite the rule id.
+each eval case runs a complete interactin and checks if ai cite the right rule and does it give the right decison and does it refuse correctly.
 
 3. Ai model cannot specifiy which employee's claim to retrieve. when ai model calls the tool, it doesn't pass any employee id. the 
 employee id is set by the system, so even if the model asks for someone else's data the tool cant accept that parameter.
